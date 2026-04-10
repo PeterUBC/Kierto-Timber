@@ -1,0 +1,245 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); color: var(--color-text-primary); }
+  .hero { background: linear-gradient(135deg, #2d5a27 0%, #1a3a16 100%); color: white; padding: 3rem 2rem; text-align: center; border-radius: var(--border-radius-lg); margin-bottom: 2rem; }
+  .hero h1 { font-size: 2.2rem; font-weight: 500; margin-bottom: 0.5rem; letter-spacing: -0.5px; }
+  .hero .subtitle { font-size: 1.05rem; opacity: 0.85; margin-bottom: 1.5rem; font-style: italic; }
+  .hero .tagline { font-size: 1rem; opacity: 0.7; }
+  .badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 1.2rem; }
+  .badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); padding: 6px 14px; border-radius: 20px; font-size: 12px; color: white; }
+  .section { margin-bottom: 2rem; }
+  .section-title { font-size: 1.1rem; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 1px; font-size: 11px; margin-bottom: 1rem; padding-bottom: 6px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 2rem; }
+  .stat { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; text-align: center; }
+  .stat .num { font-size: 1.8rem; font-weight: 500; color: #2d5a27; }
+  .stat .label { font-size: 12px; color: var(--color-text-secondary); margin-top: 4px; line-height: 1.4; }
+  .problem-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 2rem; }
+  .problem-card { border-radius: var(--border-radius-md); padding: 1rem; border: 0.5px solid #f09595; background: #fcebeb; }
+  .problem-card .icon { font-size: 1.4rem; margin-bottom: 8px; }
+  .problem-card h3 { font-size: 14px; font-weight: 500; color: #791f1f; margin-bottom: 4px; }
+  .problem-card p { font-size: 12px; color: #a32d2d; line-height: 1.5; }
+  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 2rem; }
+  .pillar { border-radius: var(--border-radius-md); padding: 1.1rem; border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); position: relative; }
+  .pillar-num { width: 28px; height: 28px; background: #2d5a27; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; margin-bottom: 10px; }
+  .pillar h3 { font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--color-text-primary); }
+  .pillar p { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+  .timeline { position: relative; padding-left: 1.5rem; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: #c0dd97; }
+  .tl-item { position: relative; margin-bottom: 1.2rem; }
+  .tl-dot { position: absolute; left: -1.5rem; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: #2d5a27; border: 2px solid white; outline: 1.5px solid #2d5a27; }
+  .tl-date { font-size: 11px; font-weight: 500; color: #2d5a27; margin-bottom: 2px; }
+  .tl-text { font-size: 13px; color: var(--color-text-primary); }
+  .goals { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 2rem; }
+  .goal-pill { background: #eaf3de; border: 0.5px solid #97c459; border-radius: 20px; padding: 8px 16px; font-size: 12px; color: #27500a; }
+  .cta { background: #2d5a27; color: white; border-radius: var(--border-radius-lg); padding: 2rem; text-align: center; margin-bottom: 2rem; }
+  .cta h2 { font-size: 1.3rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .cta p { font-size: 13px; opacity: 0.85; margin-bottom: 1.2rem; line-height: 1.6; }
+  .cta-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .cta-btn { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 10px 20px; border-radius: var(--border-radius-md); font-size: 13px; cursor: pointer; transition: background 0.15s; }
+  .cta-btn:hover { background: rgba(255,255,255,0.25); }
+  .resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .resource-link { border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); padding: 1rem; cursor: pointer; transition: border-color 0.15s; }
+  .resource-link:hover { border-color: #2d5a27; }
+  .resource-link .r-title { font-size: 13px; font-weight: 500; color: #2d5a27; margin-bottom: 3px; }
+  .resource-link .r-desc { font-size: 11px; color: var(--color-text-secondary); }
+  .lang-toggle { display: flex; gap: 8px; justify-content: center; margin-bottom: 1.5rem; }
+  .lang-btn { padding: 6px 16px; border-radius: 20px; border: 0.5px solid var(--color-border-secondary); background: transparent; font-size: 12px; cursor: pointer; color: var(--color-text-secondary); }
+  .lang-btn.active { background: #2d5a27; color: white; border-color: #2d5a27; }
+  .qr-section { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1.2rem; display: flex; align-items: center; gap: 1.2rem; margin-bottom: 2rem; }
+  .qr-box { width: 72px; height: 72px; background: white; border: 1px solid var(--color-border-tertiary); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .qr-inner { width: 54px; height: 54px; }
+  .qr-info h4 { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+  .qr-info p { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+  .flow { display: flex; align-items: center; gap: 0; margin-bottom: 2rem; overflow-x: auto; }
+  .flow-step { background: #eaf3de; border: 0.5px solid #97c459; border-radius: var(--border-radius-md); padding: 10px 14px; text-align: center; flex: 1; min-width: 90px; }
+  .flow-step .fs-icon { font-size: 1.2rem; margin-bottom: 4px; }
+  .flow-step .fs-label { font-size: 11px; color: #27500a; font-weight: 500; line-height: 1.3; }
+  .flow-arrow { color: #639922; font-size: 16px; padding: 0 4px; flex-shrink: 0; }
+  .lang-en, .lang-fi { transition: opacity 0.2s; }
+</style>
+
+<h2 class="sr-only">Kierto Timber Initiative — Community Communiqué for Lahti, Finland</h2>
+
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('en')">English</button>
+  <button class="lang-btn" onclick="setLang('fi')">Suomi</button>
+</div>
+
+<div class="hero">
+  <div class="lang-en">
+    <div style="font-size:11px; letter-spacing:2px; opacity:0.7; text-transform:uppercase; margin-bottom:10px;">Lahti, Finland — European Green Capital</div>
+    <h1>The Kierto Timber Initiative</h1>
+    <p class="subtitle">Building the future of Lahti with the wood of its past</p>
+    <p class="tagline">A community plan to recover, reuse, and recycle construction timber — reducing waste and cutting carbon emissions together.</p>
+  </div>
+  <div class="lang-fi" style="display:none;">
+    <div style="font-size:11px; letter-spacing:2px; opacity:0.7; text-transform:uppercase; margin-bottom:10px;">Lahti, Suomi — Euroopan vihreä pääkaupunki</div>
+    <h1>Kierto-puualoite</h1>
+    <p class="subtitle">Rakennetaan Lahden tulevaisuus sen menneisyyden puusta</p>
+    <p class="tagline">Yhteisöllinen suunnitelma rakennuspuun talteenottamiseksi, uudelleenkäyttämiseksi ja kierrättämiseksi — jotta vähennetään jätettä ja päästöjä yhdessä.</p>
+  </div>
+  <div class="badges">
+    <span class="badge">🌲 Wood recovery</span>
+    <span class="badge">♻️ Circular economy</span>
+    <span class="badge">🏗️ Construction reform</span>
+    <span class="badge">🌍 Carbon neutral 2028</span>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title lang-en">The problem at a glance</div>
+  <div class="section-title lang-fi" style="display:none;">Ongelma lyhyesti</div>
+  <div class="stat-grid">
+    <div class="stat"><div class="num">66%</div><div class="label">of Lahti's recovered waste is burned for energy</div></div>
+    <div class="stat"><div class="num">~20%</div><div class="label">of Finland's total waste comes from construction & demolition</div></div>
+    <div class="stat"><div class="num">0</div><div class="label">standardized systems exist to re-certify recovered timber</div></div>
+  </div>
+
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="icon">🔥</div>
+      <h3>Incineration default</h3>
+      <p>Viable structural timber is routinely burned for energy, permanently destroying its material value and releasing CO₂.</p>
+    </div>
+    <div class="problem-card">
+      <div class="icon">🔨</div>
+      <h3>Destructive demolition</h3>
+      <p>Standard wrecking-ball demolition breaks timber into fragments, making reuse impossible before it even reaches the incinerator.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title lang-en">How wood should flow — the closed loop</div>
+  <div class="section-title lang-fi" style="display:none;">Miten puun pitäisi kulkea — suljettu silmukka</div>
+  <div class="flow">
+    <div class="flow-step"><div class="fs-icon">🏚️</div><div class="fs-label">Old building demolished</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-icon">🧰</div><div class="fs-label">Selective deconstruction</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-icon">🏭</div><div class="fs-label">Processing hub grades & certifies</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-icon">🏗️</div><div class="fs-label">Timber used in new buildings</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-icon">🌿</div><div class="fs-label">Less CO₂, less waste</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title lang-en">Our three-pillar solution</div>
+  <div class="section-title lang-fi" style="display:none;">Kolmipilarinen ratkaisumme</div>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-num">1</div>
+      <h3>Selective deconstruction policy</h3>
+      <p>Require careful, hand-by-hand dismantling instead of wrecking-ball demolition — preserving timber length and structural quality for reuse.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">2</div>
+      <h3>Lahti biomaterial processing hub</h3>
+      <p>A centralized facility where recovered wood is tested, graded, and certified — so architects can legally use it in new construction.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">3</div>
+      <h3>Municipal procurement quota</h3>
+      <p>All new city buildings must use at least 10% certified recycled timber — creating a guaranteed market and shifting incentives from "lowest cost" to "lowest carbon."</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title lang-en">Implementation timeline</div>
+  <div class="section-title lang-fi" style="display:none;">Toteutusaikataulu</div>
+  <div class="card">
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">June 2027</div><div class="tl-text">Municipal procurement mandate signed — the city commits to recycled timber in all new public buildings.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">January 2029</div><div class="tl-text">Lahti Biomaterial Processing Hub opens — timber can now be scientifically graded and legally re-certified for construction.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">December 2031</div><div class="tl-text">Full 10% recycled timber quota in force across all new builds — Lahti achieves a truly circular timber economy.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title lang-en">Lahti's sustainability goals this supports</div>
+  <div class="section-title lang-fi" style="display:none;">Lahden kestävyystavoitteet, joita tämä tukee</div>
+  <div class="goals">
+    <div class="goal-pill">🌿 Carbon neutrality by 2028</div>
+    <div class="goal-pill">♻️ Zero-waste city by 2050</div>
+    <div class="goal-pill">📉 50% consumption emissions cut by 2030</div>
+  </div>
+</div>
+
+<div class="qr-section">
+  <div class="qr-box">
+    <svg class="qr-inner" viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg">
+      <rect width="54" height="54" fill="white"/>
+      <rect x="4" y="4" width="18" height="18" fill="none" stroke="#2d5a27" stroke-width="2"/>
+      <rect x="7" y="7" width="12" height="12" fill="#2d5a27"/>
+      <rect x="32" y="4" width="18" height="18" fill="none" stroke="#2d5a27" stroke-width="2"/>
+      <rect x="35" y="7" width="12" height="12" fill="#2d5a27"/>
+      <rect x="4" y="32" width="18" height="18" fill="none" stroke="#2d5a27" stroke-width="2"/>
+      <rect x="7" y="35" width="12" height="12" fill="#2d5a27"/>
+      <rect x="32" y="32" width="4" height="4" fill="#2d5a27"/>
+      <rect x="38" y="32" width="4" height="4" fill="#2d5a27"/>
+      <rect x="44" y="32" width="6" height="4" fill="#2d5a27"/>
+      <rect x="32" y="38" width="4" height="4" fill="#2d5a27"/>
+      <rect x="38" y="38" width="4" height="4" fill="#2d5a27"/>
+      <rect x="44" y="38" width="6" height="8" fill="#2d5a27"/>
+      <rect x="32" y="44" width="4" height="6" fill="#2d5a27"/>
+    </svg>
+  </div>
+  <div class="qr-info">
+    <h4>Scan to get involved</h4>
+    <p>Sign up for volunteer clean demolition days, join the community timber survey, or follow the hub construction progress at <strong>lahti.fi/kierto</strong> — the QR code links to all resources.</p>
+  </div>
+</div>
+
+<div class="cta">
+  <div class="lang-en">
+    <h2>You can make this happen</h2>
+    <p>Every building we deconstruct carefully is one step closer to a zero-waste Lahti. Learn how to push for change at your next city council meeting, or volunteer for a pilot deconstruction project.</p>
+  </div>
+  <div class="lang-fi" style="display:none;">
+    <h2>Sinä voit tehdä tämän mahdolliseksi</h2>
+    <p>Jokainen huolellisesti purettu rakennus on askel kohti jätteetöntä Lahtea. Opi vaikuttamaan seuraavassa kaupunginvaltuuston kokouksessa tai ilmoittaudu pilottipurkuprojektiin vapaaehtoiseksi.</p>
+  </div>
+  <div class="cta-actions">
+    <button class="cta-btn" onclick="sendPrompt('I want to know how I can personally get involved in the Kierto Timber Initiative in Lahti')">Get involved ↗</button>
+    <button class="cta-btn" onclick="sendPrompt('What should I say at a city council meeting to support the Kierto Timber Initiative?')">Speak at council ↗</button>
+    <button class="cta-btn" onclick="sendPrompt('Explain the economic benefits of the Kierto Timber Initiative for Lahti residents')">Economic benefits ↗</button>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Contact & resources</div>
+  <div class="resources">
+    <div class="resource-link" onclick="openLink('https://environment.ec.europa.eu/news/readlahtis-5-year-report-european-green-capital-2021-2025-10-21_en')">
+      <div class="r-title">Lahti Green Capital report →</div>
+      <div class="r-desc">European Commission's 5-year sustainability assessment</div>
+    </div>
+    <div class="resource-link" onclick="openLink('https://ym.fi/strategic-programme-to-promote-a-circular-economy/circular-economy-incentives')">
+      <div class="r-title">Finland circular economy →</div>
+      <div class="r-desc">Ministry of Environment — incentive programmes</div>
+    </div>
+    <div class="resource-link" onclick="openLink('https://www.lahti.fi')">
+      <div class="r-title">Lahti City Council →</div>
+      <div class="r-desc">City services and upcoming public meetings</div>
+    </div>
+    <div class="resource-link" onclick="sendPrompt('Tell me more about LAB University of Applied Sciences and their role in Lahti sustainability')">
+      <div class="r-title">LAB University ↗</div>
+      <div class="r-desc">Applied sciences research partner for the hub</div>
+    </div>
+  </div>
+  <p style="font-size:11px; color:var(--color-text-secondary); margin-top:1rem; text-align:center;">Prepared by Kyle Pon & Peter Scaccabarozzi · NRES 225 · March 2026 · Lahti, Finland</p>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-en').forEach(el => el.style.display = lang === 'en' ? '' : 'none');
+  document.querySelectorAll('.lang-fi').forEach(el => el.style.display = lang === 'fi' ? '' : 'none');
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+}
+</script>
